@@ -75,16 +75,16 @@ Potential next steps:
 
 ## Images
 
-Add your project images in `models/diagnostics/` and they will render below.
+These images are pulled directly from `models/diagnostics/`.
 
-### 1) TEMPO domain / study region
-![TEMPO domain figure](models/diagnostics/tempo_domain.png)
+### 1) ST-GNN training curve
+![ST-GNN training curve](models/diagnostics/st_gnn_training_curve.png)
 
-### 2) Model architecture
-![Model architecture](models/diagnostics/model_architecture.png)
+### 2) Perfect advection animation
+![Perfect advection animation](models/diagnostics/tempo_perfect_advection_animation.gif)
 
-### 3) Example forecast vs ground truth
-![Forecast vs truth](models/diagnostics/forecast_vs_truth.png)
+### 3) Perfect advection storyboard
+![Perfect advection storyboard](models/diagnostics/tempo_perfect_advection_storyboard.png)
 
 ## Contributing / Handoff Note
 
