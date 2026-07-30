@@ -1,73 +1,102 @@
-# TEMPO Plume Transport
+# TEMPO_Plume_Transport
 
-A physics-directed Spatial-Temporal Graph Neural Network (ST-GNN) for predicting air quality plume transport using NASA's TEMPO satellite data.
+Physics-directed Spatial-Temporal GNN for TEMPO satellite air quality plume transport forecasting.
+
+> ⚠️ **Project status:** Yeah, this isn’t complete yet, but it would be good to take over from our last point since my results aren’t very accurate.
 
 ## Overview
 
-This project builds a graph-based deep learning model that leverages TEMPO satellite observations alongside EPA ground station measurements to nowcast and forecast atmospheric pollutant plume transport. Wind-aligned edge weights encode advective physics directly into the graph structure, guiding message passing between spatially adjacent monitoring nodes.
+This repository explores plume transport forecasting using a **physics-directed spatial-temporal graph neural network (GNN)** with data derived from the **TEMPO satellite**.  
+The main goal is to improve short-term air quality plume movement prediction by combining:
+- graph-based spatial structure,
+- temporal dynamics,
+- and physics-informed constraints.
 
-## Architecture
+## Current Status
 
-- **Model**: `PhysicsDirectedSTGNN` — Graph Attention Network (GATConv) layers for spatial message passing + GRU for temporal sequence modeling
-- **Loss**: Physics-informed loss combining MSE with an advective penalty term weighted by wind edge attributes
-- **Graph Construction**: Dynamic graph edges built from topographic and wind-alignment geometry
+This project is actively in progress and still experimental.
 
-## Project Structure
+- Core modeling ideas are implemented in Python.
+- Results are not yet as accurate as expected.
+- The codebase is a solid checkpoint for continuing from previous work and iterating on model performance.
 
-```
-src/
-├── st_gnn_model.py          # Core ST-GNN model definition
-├── graph_dataset.py         # PyTorch Geometric dataset (TEMPO hourly graphs)
-├── train_st_gnn.py          # Training pipeline
-├── evaluate_best.py         # Evaluation on best checkpoint
-├── benchmark_showdown.py    # Comparison against baselines
-├── evaluate_xgboost_baseline.py
-├── generate_plume_animation.py   # Plume transport visualizations
-├── generate_true_gis_nowcast.py
-├── build_exact_topo_graph.py
-├── phase_1/                 # Data exploration & station coordinate matching
-├── phase_2/                 # Static geometry construction & wind alignment tests
-models/
-├── checkpoints/             # Saved model weights (best_st_gnn.pth)
-├── diagnostics/             # Training curves, GIS nowcast animations
-```
+## Repository Structure
 
-## Requirements
+> Update this section to match your actual folders/files.
 
-Install dependencies into a Python 3.10+ environment:
+- `data/` – input datasets, preprocessing outputs, and split files  
+- `src/` – model architecture, training loops, utilities  
+- `notebooks/` – exploration and visualization notebooks  
+- `results/` – experiment outputs, logs, and evaluation artifacts  
+- `figures/` – plots and images used in this README  
+
+## Installation
 
 ```bash
-pip install torch torch-geometric numpy matplotlib xgboost
+git clone https://github.com/vasyaeasley/TEMPO_Plume_Transport.git
+cd TEMPO_Plume_Transport
+python -m venv .venv
+source .venv/bin/activate  # on Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
 ## Usage
 
+> Replace with your actual entry points/scripts.
+
 ### Train
 
 ```bash
-cd src
-python train_st_gnn.py
+python src/train.py --config configs/default.yaml
 ```
 
 ### Evaluate
 
 ```bash
-cd src
-python evaluate_best.py
+python src/evaluate.py --checkpoint results/best_model.pt
 ```
 
-### Generate Visualizations
+### Predict / Forecast
 
 ```bash
-cd src
-python generate_plume_animation.py
-python generate_true_gis_nowcast.py
+python src/predict.py --checkpoint results/best_model.pt --input data/sample_input.csv
 ```
 
-## Data
+## Results (Work in Progress)
 
-The model expects preprocessed EPA + TEMPO data in `data/processed/epa_point_dataset_14months_20features.npz` and node coordinates in `data/node_coordinates.json`. Data is not included in this repository.
+The current model performance is **not yet accurate enough**, and further tuning is needed.  
+This repository is being shared as a continuation point for future improvement.
 
-## Results
+Potential next steps:
+- improve feature engineering for transport-relevant variables,
+- tune graph topology and edge weighting strategies,
+- revisit loss balancing between data-fit and physics constraints,
+- run more robust hyperparameter sweeps and ablations.
 
-Diagnostic outputs including training curves, plume transport animations, and GIS nowcast storyboards are saved under `models/diagnostics/`.
+## Images
+
+Add your project images in a `figures/` folder and they will render below.
+
+### 1) TEMPO domain / study region
+![TEMPO domain figure](figures/tempo_domain.png)
+
+### 2) Model architecture
+![Model architecture](figures/model_architecture.png)
+
+### 3) Example forecast vs ground truth
+![Forecast vs truth](figures/forecast_vs_truth.png)
+
+## Contributing / Handoff Note
+
+If you’re taking over this project:
+
+- Start from the latest working training/evaluation scripts.
+- Validate dataset preprocessing consistency first.
+- Reproduce the most recent baseline before making architectural changes.
+- Track experiment configs carefully for comparability.
+
+Again: **yeah this isn’t complete but it would be good to take over from our last point since my results aren’t very accurate.**
+
+## License
+
+Add a license file (`LICENSE`) and update this section with the chosen license (e.g., MIT, Apache-2.0).
