@@ -1,0 +1,21 @@
+# Conda / Python environment
+plume_env/
+
+# Data (symlink to external dataset)
+data
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Logs
+nohup.out
+*.log
