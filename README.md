@@ -28,7 +28,7 @@ This project is actively in progress and still experimental.
 - `src/` – model architecture, training loops, utilities  
 - `notebooks/` – exploration and visualization notebooks  
 - `results/` – experiment outputs, logs, and evaluation artifacts  
-- `figures/` – plots and images used in this README  
+- `models/diagnostics/` – plots and images used in this README  
 
 ## Installation
 
@@ -75,16 +75,16 @@ Potential next steps:
 
 ## Images
 
-Add your project images in a `figures/` folder and they will render below.
+Add your project images in `models/diagnostics/` and they will render below.
 
 ### 1) TEMPO domain / study region
-![TEMPO domain figure](figures/tempo_domain.png)
+![TEMPO domain figure](models/diagnostics/tempo_domain.png)
 
 ### 2) Model architecture
-![Model architecture](figures/model_architecture.png)
+![Model architecture](models/diagnostics/model_architecture.png)
 
 ### 3) Example forecast vs ground truth
-![Forecast vs truth](figures/forecast_vs_truth.png)
+![Forecast vs truth](models/diagnostics/forecast_vs_truth.png)
 
 ## Contributing / Handoff Note
 
